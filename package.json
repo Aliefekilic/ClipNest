@@ -1,0 +1,38 @@
+{
+  "name": "clipnest",
+  "private": true,
+  "version": "1.0.0",
+  "author": "ClipNest Team",
+  "description": "Ekran görüntülerini, kod parçacıklarını, bağlantıları, notları ve PDF'leri tek yerde toplayan dijital hafıza masaüstü uygulaması",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "copy:wasm": "node -e \"const fs = require('fs'); fs.mkdirSync('dist-electron', {recursive: true}); fs.copyFileSync('node_modules/sql.js/dist/sql-wasm.wasm', 'dist-electron/sql-wasm.wasm'); fs.mkdirSync('public', {recursive: true}); fs.copyFileSync('node_modules/sql.js/dist/sql-wasm.wasm', 'public/sql-wasm.wasm'); console.log('Wasm copied successfully');\"",
+    "build": "tsc -b && vite build && npm run copy:wasm",
+    "build:win": "tsc -b && vite build && npm run copy:wasm && electron-builder --win",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.14.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^6.1.2",
+    "electron": "^40.8.0",
+    "electron-builder": "^26.7.0",
+    "oxlint": "^1.89.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.5",
+    "vite-plugin-electron": "^0.29.0",
+    "vite-plugin-electron-renderer": "^0.14.6"
+  }
+}
