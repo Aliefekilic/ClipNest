@@ -9,7 +9,6 @@ import {
   Keyboard,
   CheckCircle2,
   ClipboardList,
-  Power,
   Lock,
   KeyRound,
 } from 'lucide-react'

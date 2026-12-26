@@ -1,6 +1,4 @@
 import initSqlJs from 'sql.js'
-import fs from 'node:fs'
-import path from 'node:path'
 
 async function runTests() {
   console.log('--- CLIPNEST KAPSAMLI OTOMASYON TESTİ ---')

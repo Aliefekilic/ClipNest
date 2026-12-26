@@ -34,20 +34,20 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
   onDelete,
   collections,
 }) => {
-  if (!isOpen || !item) return null
-
   const [isEditing, setIsEditing] = useState(false)
-  const [title, setTitle] = useState(item.title)
-  const [contentText, setContentText] = useState(item.content_text || '')
-  const [tagsInput, setTagsInput] = useState((item.tags || []).join(', '))
-  const [collectionId, setCollectionId] = useState(item.collection_id || '')
-  const [imgSrc, setImgSrc] = useState<string | null>(item.data_url || null)
+  const [title, setTitle] = useState(item?.title || '')
+  const [contentText, setContentText] = useState(item?.content_text || '')
+  const [tagsInput, setTagsInput] = useState((item?.tags || []).join(', '))
+  const [collectionId, setCollectionId] = useState(item?.collection_id || '')
+  const [imgSrc, setImgSrc] = useState<string | null>(item?.data_url || null)
 
   // PIN Kilidi Durumu
-  const [isUnlocked, setIsUnlocked] = useState(!item.is_locked)
+  const [isUnlocked, setIsUnlocked] = useState(!item?.is_locked)
   const [pinModalMode, setPinModalMode] = useState<'unlock' | 'set' | null>(null)
 
   useEffect(() => {
+    if (!item) return
+
     setTitle(item.title)
     setContentText(item.content_text || '')
     setTagsInput((item.tags || []).join(', '))
@@ -65,6 +65,8 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
       setImgSrc(null)
     }
   }, [item])
+
+  if (!isOpen || !item) return null
 
   const handleToggleFavorite = async () => {
     const newFav = await api.toggleFavorite(item.id)

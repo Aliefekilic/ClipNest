@@ -17,7 +17,7 @@ export function saveMediaFile(
 ): { filePath: string; relativePath: string; fileName: string; fileSize: number; dataUrl: string } {
   const dir = getStorageDirectory()
   const ext = path.extname(originalFileName) || '.png'
-  const safeBase = path.basename(originalFileName, ext).replace(/[^a-zA-Z0-9_\-]/g, '_')
+  const safeBase = path.basename(originalFileName, ext).replace(/[^a-zA-Z0-9_-]/g, '_')
   const timestamp = Date.now()
   const uniqueName = `${safeBase}_${timestamp}${ext}`
   const targetPath = path.join(dir, uniqueName)
@@ -72,7 +72,7 @@ export function copyLocalFile(sourcePath: string): {
   const originalFileName = path.basename(sourcePath)
   const dir = getStorageDirectory()
   const ext = path.extname(originalFileName) || '.bin'
-  const safeBase = path.basename(originalFileName, ext).replace(/[^a-zA-Z0-9_\-]/g, '_')
+  const safeBase = path.basename(originalFileName, ext).replace(/[^a-zA-Z0-9_-]/g, '_')
   const uniqueName = `${safeBase}_${Date.now()}${ext}`
   const targetPath = path.join(dir, uniqueName)
 

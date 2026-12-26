@@ -161,7 +161,7 @@ export function startClipboardWatcher(getMainWindow: () => BrowserWindow | null)
           }
         }
       }
-    } catch (err) {
+    } catch {
       // Hata durumunda sessizce devam et
     }
   }, 900)

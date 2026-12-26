@@ -1,6 +1,5 @@
 import { ipcMain, dialog, shell, clipboard, BrowserWindow, app } from 'electron'
 import fs from 'node:fs'
-import path from 'node:path'
 import * as db from '../database'
 import * as fileService from '../services/fileService'
 import { fetchUrlMetadata } from '../services/metaService'

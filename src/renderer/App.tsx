@@ -12,7 +12,7 @@ import { SettingsModal } from './components/SettingsModal'
 import { CommandPaletteModal } from './components/CommandPaletteModal'
 import { ClipItem, Collection, Tag, ActiveNav } from './types'
 import { api } from './services/api'
-import { Inbox, Check, Sparkles } from 'lucide-react'
+import { Inbox, Sparkles } from 'lucide-react'
 
 export function App() {
   const [items, setItems] = useState<ClipItem[]>([])
